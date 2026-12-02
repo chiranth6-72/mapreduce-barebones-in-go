@@ -34,7 +34,7 @@ It's a "Master-Worker" cluster that processes massive amounts of data in paralle
 - **`coordinator/`**: The "Boss" node. Manages state and serves the web UI.
 - **`worker/`**: The "Muscle." Statistically pulls tasks and crunches numbers.
 - **`shared/`**: Common types and the hashing logic that keeps data organized.
-- **`examples/`**: Ready-to-run jobs like **Word Count** and **Inverted Index**.
+- **`examples/`**: Ready-to-run jobs — **Word Count**, **Inverted Index**, and **Thumbnail Grid Generator** (distributed video thumbnail extraction via ffmpeg).
 
 ---
 
@@ -50,6 +50,7 @@ Deep-dive technical walkthroughs of each component, with algorithm analysis, sta
 
 ### 📋 Reference Docs
 - 🗺️ **[Architecture](./docs/ARCHITECTURE.md):** How the pieces fit together.
+- 🎞️ **[Thumbnailer](./docs/THUMBNAILER.md):** Distributed video thumbnail extraction — a real-world use case walkthrough.
 - 🛡️ **[Fault Tolerance](./docs/FAULT_TOLERANCE.md):** Why it doesn't crash when nodes die.
 - 🐳 **[Containers](./docs/CONTAINER_GUIDE.md):** A beginner's guide to Podman/Docker.
 - 🌋 **[Chaos Playbook](./docs/CHAOS_TESTING.md):** How to intentionally break the cluster.

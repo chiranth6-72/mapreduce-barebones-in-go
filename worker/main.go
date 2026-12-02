@@ -39,6 +39,8 @@ func getMapperByName(name string) (shared.Mapper, error) {
 		return &shared.WordCountMapper{}, nil
 	case "InvertedIndexMapper":
 		return &shared.InvertedIndexMapper{}, nil
+	case "ThumbnailerMapper":
+		return &shared.ThumbnailerMapper{}, nil
 	default:
 		return nil, fmt.Errorf("unknown mapper: %s", name)
 	}
@@ -50,6 +52,8 @@ func getReducerByName(name string) (shared.Reducer, error) {
 		return &shared.WordCountReducer{}, nil
 	case "InvertedIndexReducer":
 		return &shared.InvertedIndexReducer{}, nil
+	case "ThumbnailerReducer":
+		return &shared.ThumbnailerReducer{}, nil
 	default:
 		return nil, fmt.Errorf("unknown reducer: %s", name)
 	}
@@ -164,6 +168,11 @@ func (w *Worker) ExecuteMapTask(task *shared.Task, job *shared.Job, mapperCode [
 		return fmt.Errorf("failed to resolve mapper: %v", err)
 	}
 
+	// If mapper supports Setup, pass the output path
+	if setupMapper, ok := mapper.(shared.MapperWithSetup); ok {
+		setupMapper.Setup(outputPath)
+	}
+
 	// Read input directory
 	entries, err := ioutil.ReadDir(inputPath)
 	if err != nil {
@@ -264,6 +273,11 @@ func (w *Worker) ExecuteReduceTask(task *shared.Task, job *shared.Job, reducerCo
 	reducer, err := getReducerByName(job.Reducer)
 	if err != nil {
 		return fmt.Errorf("failed to resolve reducer: %v", err)
+	}
+
+	// If reducer supports Setup, pass the output path
+	if setupReducer, ok := reducer.(shared.ReducerWithSetup); ok {
+		setupReducer.Setup(outputPath)
 	}
 
 	intermediateDir := filepath.Join(outputPath, "intermediate")

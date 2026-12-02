@@ -35,3 +35,15 @@ Workers are simple. They wake up, register with the boss, and then enter a loop:
 
 ## Why Shared Storage?
 In a real Google-scale setup, they use GFS. We simulate this with a shared folder (`shared-hdfs`). It's the "cheat code" that lets any worker pick up the pieces if another worker crashes. If a mapper dies halfway through, we don't care—the next worker just reads the same input file from the shared mount.
+
+## Built-in Use Cases
+
+The framework ships with three examples demonstrating different data processing patterns:
+
+| Example | Pattern | Input | Map output | Reduce output |
+|---|---|---|---|---|
+| **WordCount** | Text tokenization | Plain text files | `(word, 1)` per word | Word frequency counts |
+| **InvertedIndex** | Document indexing | Plain text files | `(word, doc_id)` per word | Document list per word |
+| **Thumbnailer** | Binary media processing | Task files with video paths | `(video_name, frame_list)` per video | JSON manifest + thumbnail files |
+
+See [THUMBNAILER.md](./THUMBNAILER.md) for the full walkthrough of the video thumbnail use case.
